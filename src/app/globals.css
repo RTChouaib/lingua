@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 /* Design tokens. Warm near-white paper, ink text, forest-green accent.
-   Radius scale is deliberately small: 3px controls, 6px panels, nothing rounder. */
+   Use local system font stacks so production builds never depend on Google Fonts. */
 @theme {
-  --font-sans: var(--font-plex), system-ui, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 
   --color-paper: #fbfaf7;
   --color-paper-2: #f3f1ea;
@@ -31,7 +31,6 @@
 
 html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
 body { line-height: 1.55; }
-:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 2px; }
 
 .article-body { font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.75; max-width: 66ch; }
 .article-body h2, .article-body h3 { font-family: var(--font-sans); font-weight: 600; margin: 2rem 0 .75rem; line-height: 1.25; }
