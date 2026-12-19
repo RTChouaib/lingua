@@ -181,7 +181,7 @@ export const polarWebhookEvent = pgTable("polar_webhook_event", {
   processedAt: timestamp("processed_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
-export const rateLimit = pgTable("app_rate_limit", {
+export const appRateLimit = pgTable("app_rate_limit", {
   key: text("key").notNull(),
   windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
   count: integer("count").notNull().default(0),
@@ -196,7 +196,7 @@ export const exerciseRelations = relations(exercise, ({ one }) => ({
 }));
 
 /** Table used by Better Auth's database-backed rate limiter (rateLimit.storage = "database"). */
-export const authRateLimit = pgTable("rate_limit", {
+export const rateLimit = pgTable("rate_limit", {
   id: text("id").primaryKey(),
   key: text("key"),
   count: integer("count"),
