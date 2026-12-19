@@ -30,7 +30,6 @@ const pinnedAgent = new Agent({
   },
   headersTimeout: 8_000,
   bodyTimeout: 10_000,
-  maxRedirections: 0,
 });
 
 export interface FetchedPage { finalUrl: string; html: string }
