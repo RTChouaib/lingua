@@ -22,7 +22,6 @@ const pinnedAgent = new Agent({
         }
         const first = results[0]!;
         if ((options as { all?: boolean }).all) {
-          // @ts-expect-error undici passes the `all` variant through node's lookup contract
           return cb(null, results);
         }
         cb(null, first.address, first.family);
