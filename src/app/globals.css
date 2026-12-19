@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Design tokens. Warm near-white paper, ink text, forest-green accent.
+   Radius scale is deliberately small: 3px controls, 6px panels, nothing rounder. */
+@theme {
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+
+  --color-paper: #fbfaf7;
+  --color-paper-2: #f3f1ea;
+  --color-ink: #1b1d1a;
+  --color-ink-2: #5a5e57;
+  --color-rule: #deddd5;
+  --color-forest: #1f4d3a;
+  --color-forest-ink: #ffffff;
+  --color-forest-soft: #e4eee8;
+  --color-ok: #2d6a3e;
+  --color-warn: #8a5a00;
+  --color-bad: #a3302b;
+
+  --radius-control: 3px;
+  --radius-panel: 6px;
+
+  --text-step--1: 0.8125rem;
+  --text-step-0: 1rem;
+  --text-step-1: 1.25rem;
+  --text-step-2: 1.625rem;
+  --text-step-3: 2.25rem;
+  --text-step-4: 3rem;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+body { line-height: 1.55; }
+:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 2px; }
+
+.article-body { font-family: var(--font-serif); font-size: 1.1875rem; line-height: 1.75; max-width: 66ch; }
+.article-body h2, .article-body h3 { font-family: var(--font-sans); font-weight: 600; margin: 2rem 0 .75rem; line-height: 1.25; }
+.article-body p { margin: 0 0 1.1rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: .6rem 1.1rem;
+  border-radius: var(--radius-control); font-weight: 500; border: 1px solid var(--color-forest);
+  background: var(--color-forest); color: var(--color-forest-ink); cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-quiet { background: transparent; color: var(--color-forest); }
+.field { width: 100%; padding: .6rem .7rem; border: 1px solid var(--color-rule); border-radius: var(--radius-control);
+  background: #fff; font: inherit; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
