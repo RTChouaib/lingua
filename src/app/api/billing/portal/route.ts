@@ -9,7 +9,7 @@ export async function POST() {
     await rateLimit(`portal:${user.id}`, 10, 3600);
     const session = await polar().customerSessions.create({
       externalCustomerId: user.id,
-      returnUrl: `${env().APP_URL}/settings`,
+      returnUrl: `${env().APP_URL}/app/settings`,
     } as never);
     return Response.json({ url: (session as { customerPortalUrl: string }).customerPortalUrl });
   } catch (e) {

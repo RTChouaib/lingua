@@ -60,3 +60,25 @@ export async function applySubscriptionEvent(
     return "applied";
   });
 }
+
+/**
+ * Pull the user's subscriptions straight from Polar (authenticated server-to-server call) and apply them.
+ * Used after checkout so access doesn't depend on webhook timing. The URL parameter grants nothing;
+ * only what Polar's API returns for this user's externalCustomerId counts.
+ */
+export async function syncSubscriptionFromPolar(userId: string): Promise<void> {
+  try {
+    const { polar } = await import("./polar");
+    const pages = await polar().subscriptions.list({ externalCustomerId: userId, limit: 10 } as never);
+    for await (const page of pages as unknown as AsyncIterable<{ result: { items: PolarSubscriptionData[] } }>) {
+      for (const sub of page.result.items) {
+        const stamp = new Date(sub.modifiedAt ?? sub.createdAt).getTime();
+        await applySubscriptionEvent(`sync:${sub.id}:${stamp}`, "sync", {
+          ...sub, customer: { externalId: sub.customer?.externalId ?? userId },
+        });
+      }
+    }
+  } catch (e) {
+    console.error("polar_sync_failed", e instanceof Error ? e.message.slice(0, 300) : "unknown");
+  }
+}

@@ -18,7 +18,7 @@ export async function POST(req: Request) {
       products: [productFor(interval)],
       externalCustomerId: user.id,          // links the Polar customer to our user id
       customerEmail: user.email,
-      successUrl: `${env().APP_URL}/settings?checkout=success`, // informational only; access comes from the webhook
+      successUrl: `${env().APP_URL}/app/settings?checkout=success`, // informational only; access comes from the webhook
     });
     return Response.json({ url: checkout.url });
   } catch (e) {
