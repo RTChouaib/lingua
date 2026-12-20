@@ -17,7 +17,9 @@ export async function sendLoginCode(to: string, code: string): Promise<void> {
     }),
   });
   if (!res.ok) {
-    console.error("email_send_failed", res.status);
+    // Resend returns { name, message } explaining e.g. an unverified domain; the code and key are never logged.
+    const body = (await res.json().catch(() => ({}))) as { name?: string; message?: string };
+    console.error("email_send_failed", res.status, body.name ?? "", (body.message ?? "").slice(0, 300));
     throw new Error("email_send_failed");
   }
 }

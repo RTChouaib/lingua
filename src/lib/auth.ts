@@ -7,6 +7,7 @@ import * as schema from "@/db/schema";
 import { env } from "./env";
 import { sendLoginCode } from "./email";
 import { rateLimit } from "./rate-limit";
+import { HttpError } from "./session";
 
 export const auth = betterAuth({
   baseURL: env().APP_URL,
@@ -40,7 +41,12 @@ export const auth = betterAuth({
       allowedAttempts: 5,    // code is invalidated after 5 wrong guesses (brute-force protection)
       async sendVerificationOTP({ email, otp }) {
         const e = email.trim().toLowerCase();
-        try { await rateLimit(`otp-email:${e}`, 5, 3600); } catch { return; } // cap mails per address; stay silent
+        try {
+          await rateLimit(`otp-email:${e}`, 5, 3600); // cap mails per address
+        } catch (err) {
+          if (err instanceof HttpError) return;       // over the cap: stay silent
+          console.error("otp_ratelimit_check_failed", err instanceof Error ? err.message : "unknown"); // a DB problem must not block login
+        }
         await sendLoginCode(e, otp);
       },
     }),

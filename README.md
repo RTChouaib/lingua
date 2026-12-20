@@ -69,3 +69,7 @@ Provision Postgres with backups (e.g. Neon/Supabase PITR) → set production env
 
 ## Going live without sandbox
 `POLAR_ENV=production` needs production-organisation values for the token, webhook secret and both product IDs. Because the payment path has never been run, do one real €5.99 purchase yourself, confirm Pro unlocks via the webhook (check Admin → Recent Polar webhooks), open the portal, cancel, and refund it in Polar.
+
+## Database setup (use this)
+Run `db/init.sql` once in your Postgres SQL editor (Neon: SQL Editor -> paste -> Run). It creates every table and is safe to re-run.
+This replaces the `pnpm db:generate` / `db:migrate` steps above for the first setup. For later schema changes, use `pnpm drizzle-kit push` against your database.

@@ -1,6 +1,6 @@
 import { relations, sql } from "drizzle-orm";
 import {
-  boolean, check, index, integer, jsonb, pgEnum, pgTable, primaryKey, text,
+  bigint, boolean, check, index, integer, jsonb, pgEnum, pgTable, primaryKey, text,
   timestamp, uniqueIndex, uuid, numeric,
 } from "drizzle-orm/pg-core";
 
@@ -200,5 +200,5 @@ export const rateLimit = pgTable("rate_limit", {
   id: text("id").primaryKey(),
   key: text("key"),
   count: integer("count"),
-  lastRequest: integer("last_request"),
+  lastRequest: bigint("last_request", { mode: "number" }),
 });
