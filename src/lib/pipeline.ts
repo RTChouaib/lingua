@@ -1,4 +1,5 @@
 import { and, eq, sql } from "drizzle-orm";
+import { randomInt } from "node:crypto";
 import { z } from "zod";
 import { db } from "@/db";
 import { article, exercise, lesson, user } from "@/db/schema";
@@ -60,6 +61,17 @@ const Production = z.object({
     explanation: z.string().min(8),
   })).min(2).max(4),
 });
+
+/** Models tend to put the correct option first. Shuffle server-side and recompute the index. */
+export function shuffleOptions(options: string[], answerIndex: number): { options: string[]; answerIndex: number } {
+  const correct = options[answerIndex]!;
+  const a = [...options];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randomInt(i + 1);
+    [a[i], a[j]] = [a[j]!, a[i]!];
+  }
+  return { options: a, answerIndex: a.indexOf(correct) };
+}
 
 const norm = (s: string) => s.toLowerCase().replace(/[„“”"'’‘«»]/g, "").replace(/\s+/g, " ").trim();
 
@@ -149,7 +161,7 @@ export async function runLesson(lessonId: string): Promise<void> {
     if (!done.has("comprehension")) {
       const out = await callJson({
         tier: "strong", schema: Comprehension, userId: c.userId, lessonId, maxTokens: 3000,
-        task: `${header(c)}\nWrite 5 comprehension questions mixing: direct comprehension, the author's argument, relationships between ideas, inference from context, critical interpretation. Each answerable only from the article as a whole, never from one isolated word. Mix "mcq" (4 options) and "open" (give 2-5 rubric points). Mark basis "stated" or "interpretation". "evidence" MUST be a verbatim excerpt (10-25 words) of the article supporting the answer.\nSchema mcq: {"format":"mcq","type","prompt","options":[4],"answerIndex","explanation","evidence","basis"}; open: {"format":"open","type","prompt","explanation","evidence","basis","rubric":[string]}\nAnalysis: ${JSON.stringify(analysis)}\n${articleBlock(c.blocks)}`,
+        task: `${header(c)}\nWrite 5 comprehension questions mixing: direct comprehension, the author's argument, relationships between ideas, inference from context, critical interpretation. Each answerable only from the article as a whole, never from one isolated word. Write every question ("prompt") and every answer option in clear German appropriate for the level; keep "explanation" in the explanation language. Mix "mcq" (4 options) and "open" (give 2-5 rubric points). Mark basis "stated" or "interpretation". "evidence" MUST be a verbatim excerpt (10-25 words) of the article supporting the answer.\nSchema mcq: {"format":"mcq","type","prompt","options":[4],"answerIndex","explanation","evidence","basis"}; open: {"format":"open","type","prompt","explanation","evidence","basis","rubric":[string]}\nAnalysis: ${JSON.stringify(analysis)}\n${articleBlock(c.blocks)}`,
       });
       const seen = new Set<string>();
       let pos = 0;
@@ -157,11 +169,12 @@ export async function runLesson(lessonId: string): Promise<void> {
         const k = norm(q.prompt);
         if (seen.has(k) || !c.text.includes(norm(q.evidence))) continue; // unsupported -> dropped
         seen.add(k);
+        const m = q.format === "mcq" ? shuffleOptions(q.options, q.answerIndex) : null;
         rows.push({
           lessonId, section: "comprehension", type: q.type, position: pos++, prompt: q.prompt, explanation: q.explanation,
-          options: q.format === "mcq" ? q.options : null,
-          reference: q.format === "mcq"
-            ? { answerIndex: q.answerIndex, evidence: q.evidence, basis: q.basis }
+          options: m ? m.options : null,
+          reference: m
+            ? { answerIndex: m.answerIndex, evidence: q.evidence, basis: q.basis }
             : { rubric: q.rubric, evidence: q.evidence, basis: q.basis },
         });
       }
@@ -176,8 +189,9 @@ export async function runLesson(lessonId: string): Promise<void> {
       });
       let pos = 0;
       for (const x of out.exercises) {
-        rows.push({ lessonId, section: "vocabulary", type: x.type, position: pos++, prompt: x.prompt, options: x.options,
-          reference: { answerIndex: x.answerIndex, expression: x.expression }, explanation: x.explanation });
+        const m = shuffleOptions(x.options, x.answerIndex);
+        rows.push({ lessonId, section: "vocabulary", type: x.type, position: pos++, prompt: x.prompt, options: m.options,
+          reference: { answerIndex: m.answerIndex, expression: x.expression }, explanation: x.explanation });
       }
       done.add("vocabulary");
     }
