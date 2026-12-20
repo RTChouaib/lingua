@@ -113,7 +113,7 @@ export async function runLesson(lessonId: string): Promise<void> {
 
     if (!done.has("analysis")) {
       analysis = await callJson({
-        tier: "fast", schema: Analysis, userId: c.userId, lessonId, maxTokens: 900,
+        tier: "fast", schema: Analysis, userId: c.userId, lessonId, maxTokens: 1500,
         task: `${header(c)}\nAnalyse the article's structure and main ideas.\nSchema: {"mainIdea":string,"structure":string[],"keyClaims":string[],"topic":string}\n${articleBlock(c.blocks)}`,
       });
       await mark("analysis", { analysis });

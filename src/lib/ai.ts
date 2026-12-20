@@ -59,6 +59,7 @@ async function chat(tier: Tier, content: string, maxTokens: number): Promise<Cha
           max_tokens: maxTokens,
           temperature: 0.3,
           response_format: { type: "json_object" },
+          thinking: { type: "disabled" }, // default is ON; reasoning would eat max_tokens and slow structured output
           messages: [{ role: "system", content: SYSTEM_GUARD }, { role: "user", content }],
         }),
         signal: AbortSignal.timeout(110_000),
