@@ -173,8 +173,8 @@ export async function runLesson(lessonId: string): Promise<void> {
         rows.push({
           lessonId, section: "comprehension", type: q.type, position: pos++, prompt: q.prompt, explanation: q.explanation,
           options: m ? m.options : null,
-          reference: m
-            ? { answerIndex: m.answerIndex, evidence: q.evidence, basis: q.basis }
+          reference: q.format === "mcq"
+            ? { answerIndex: m!.answerIndex, evidence: q.evidence, basis: q.basis }
             : { rubric: q.rubric, evidence: q.evidence, basis: q.basis },
         });
       }
