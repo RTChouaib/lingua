@@ -1,3 +1,4 @@
+import { Logo } from "@/components/logo";
 import Link from "next/link";
 
 const FAQ: [string, string][] = [
@@ -12,7 +13,7 @@ export default function Landing() {
   return (
     <main>
       <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
-        <span className="font-serif text-xl">Lingua</span>
+        <Logo />
         <nav className="flex gap-5 text-sm"><Link href="/pricing">Pricing</Link><Link href="/login">Sign in</Link></nav>
       </header>
 

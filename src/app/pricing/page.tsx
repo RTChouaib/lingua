@@ -1,3 +1,4 @@
+import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { Checkout } from "./checkout";
 
@@ -6,7 +7,7 @@ export const metadata = { title: "Pricing" };
 export default function Pricing() {
   return (
     <main className="mx-auto max-w-4xl px-5 py-12">
-      <Link href="/" className="font-serif text-xl">Lingua</Link>
+      <Logo />
       <h1 className="mt-10 text-step-3 font-semibold">Simple pricing</h1>
       <p className="mt-2 text-ink-2">Start free. Upgrade when you want more lessons.</p>
       <div className="mt-10 grid gap-10 md:grid-cols-2 md:divide-x md:divide-rule">

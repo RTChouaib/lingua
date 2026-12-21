@@ -1,4 +1,5 @@
 "use client";
+import { Logo } from "@/components/logo";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -35,7 +36,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6">
-      <Link href="/" className="mb-10 font-serif text-2xl">Lingua</Link>
+      <Logo size={32} className="mb-10 font-serif text-2xl" />
       <h1 className="mb-2 text-step-2 font-semibold">{mode === "signup" ? "Create your account" : "Sign in"}</h1>
       <p className="mb-6 text-sm text-ink-2">No password needed. We'll email you a 6-digit code{mode === "signup" ? "; new addresses get an account automatically" : ""}.</p>
 

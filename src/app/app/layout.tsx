@@ -1,3 +1,4 @@
+import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { HttpError, requireUser } from "@/lib/session";
@@ -15,7 +16,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   return (
     <div className="mx-auto max-w-5xl px-5">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-rule py-4">
-        <Link href="/app" className="font-serif text-xl">Lingua</Link>
+        <Logo href="/app" />
         <nav aria-label="Main" className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
           {NAV.map(([href, label]) => <Link key={href} href={href} className="py-1 hover:text-forest">{label}</Link>)}
           {admin && <Link href="/admin" className="py-1 text-ink-2 hover:text-forest">Admin</Link>}
