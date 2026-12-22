@@ -51,7 +51,13 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
     return (
       <div aria-live="polite" className="max-w-xl">
         <h1 className="font-serif text-step-2">{article.title}</h1>
-        <p className="mt-4">Preparing your lesson… step {Math.min(done + 1, 5)} of 5.</p>
+        <ol className="mt-6 space-y-2 text-sm">
+          {["Reading the article", "Finding expressions", "Writing comprehension questions", "Building vocabulary exercises", "Preparing writing tasks"].map((t, k) => (
+            <li key={t} className={k < done ? "text-ink-2" : k === done ? "font-medium" : "text-ink-2/60"}>
+              <span aria-hidden className="mr-2 inline-block w-4">{k < done ? "✓" : k === done ? "›" : "·"}</span>{t}{k === done && "…"}
+            </li>
+          ))}
+        </ol>
         <p className="mt-1 text-sm text-ink-2">This usually takes under a minute. You can leave this page; the lesson will be here when you return.</p>
       </div>
     );
@@ -69,10 +75,20 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
 
   return (
     <div>
-      <ol className="mb-8 flex flex-wrap gap-x-5 gap-y-1 border-b border-rule pb-3 text-sm" aria-label="Lesson steps">
-        {STEPS.map((s) => <li key={s} aria-current={s === step ? "step" : undefined}
-          className={s === step ? "border-b-2 border-forest font-medium" : "text-ink-2"}>{LABEL[s]}</li>)}
-      </ol>
+      <nav aria-label="Lesson progress" className="sticky top-0 z-10 -mx-5 mb-8 border-b border-rule bg-paper/95 px-5 py-3 backdrop-blur">
+        <ol className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+          {STEPS.map((s, k) => {
+            const cur = STEPS.indexOf(step);
+            return (
+              <li key={s} aria-current={s === step ? "step" : undefined}
+                className={s === step ? "font-medium text-forest" : k < cur ? "text-ink-2" : "text-ink-2/60"}>
+                <span aria-hidden className="mr-1.5 inline-block w-3 text-center">{k < cur ? "✓" : k + 1}</span>{LABEL[s]}
+              </li>
+            );
+          })}
+        </ol>
+        <div className="mt-2 h-0.5 bg-rule" aria-hidden><div className="h-full bg-forest transition-[width]" style={{ width: `${(STEPS.indexOf(step) / (STEPS.length - 1)) * 100}%` }} /></div>
+      </nav>
       {step === "reading" && <Reading data={data} onDone={() => setStep("comprehension")} />}
       {step === "comprehension" && <Exercises key="c" section="comprehension" data={data} reload={load} onDone={() => setStep("expressions")} />}
       {step === "expressions" && <Expressions data={data} onDone={() => setStep("vocabulary")} />}
@@ -90,15 +106,32 @@ function Reading({ data, onDone }: { data: Data; onDone: () => void }) {
     on(); window.addEventListener("scroll", on, { passive: true }); return () => window.removeEventListener("scroll", on);
   }, []);
   const a = data.article;
+  const [active, setActive] = useState<Expr | null>(null);
+  const exprs = (data.expressions ?? []).filter((e) => e.expression.length > 2);
+  const esc = (t: string) => t.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&");
+  const pattern = exprs.length ? new RegExp("(" + exprs.map((e) => esc(e.expression)).join("|") + ")", "gi") : null;
+  const render = (text: string) => !pattern ? text : text.split(pattern).map((part, k) => {
+    const hit = exprs.find((e) => e.expression.toLowerCase() === part.toLowerCase());
+    return hit ? <button key={k} type="button" className="mark cursor-pointer text-left" aria-expanded={active === hit} onClick={() => setActive(active === hit ? null : hit)}>{part}</button> : part;
+  });
   return (
     <article>
-      <div className="fixed inset-x-0 top-0 h-0.5 bg-rule" aria-hidden><div className="h-full bg-forest" style={{ width: `${progress}%` }} /></div>
-      <h1 className="font-serif text-step-3 leading-tight">{a.title}</h1>
+      <div className="fixed inset-x-0 bottom-0 z-10 h-0.5 bg-rule" aria-hidden><div className="h-full bg-sage" style={{ width: `${progress}%` }} /></div>
+      <h1 className="max-w-[24ch] font-serif text-step-3 leading-tight">{a.title}</h1>
       <p className="mt-2 text-sm text-ink-2">{a.source ?? "Pasted text"} · {a.readingMinutes} min
         {a.sourceUrl && <> · <a className="underline" href={a.sourceUrl} target="_blank" rel="noopener noreferrer">Original article</a></>}</p>
       <div className="article-body mt-8">
-        {a.content.map((b, i) => b.type === "h" ? <h2 key={i}>{b.text}</h2> : <p key={i}>{b.text}</p>)}
+        {a.content.map((b, i) => b.type === "h" ? <h2 key={i}>{b.text}</h2> : <p key={i}>{render(b.text)}</p>)}
       </div>
+      {exprs.length > 0 && <p className="mt-2 text-sm text-ink-2">Highlighted phrases are expressions from this lesson. Tap one to see its meaning.</p>}
+      {active && (
+        <aside role="region" aria-live="polite" aria-label="Expression" className="sticky bottom-4 mt-6 max-w-xl border border-rule border-l-2 border-l-forest bg-white p-4 text-sm shadow-sm">
+          <p className="font-serif text-step-1">{active.expression} <span className="pill ml-1">{active.level}</span></p>
+          <p className="mt-1">{active.meaning}</p>
+          <p className="mt-2 text-ink-2">{active.grammar} · {active.register}</p>
+          <button className="mt-2 text-forest underline" onClick={() => setActive(null)}>Close</button>
+        </aside>
+      )}
       <div className="mt-10 border-t border-rule pt-6">
         <button className="btn" onClick={() => { window.scrollTo(0, 0); onDone(); }}>I've finished reading — start the exercises</button>
       </div>
