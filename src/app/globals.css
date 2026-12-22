@@ -53,7 +53,7 @@ a { text-underline-offset: 3px; }
 .btn:not(.btn-quiet):hover { background: #173a2b; }
 .btn-quiet:hover { background: var(--color-forest-soft); }
 .btn-lg { padding: .8rem 1.4rem; font-size: 1.0625rem; }
-.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-2); font-weight: 500; }
+.eyebrow { font-family: var(--font-sans); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-2); font-weight: 500; }
 .panel { background: #fff; border: 1px solid var(--color-rule); border-radius: var(--radius-panel); }
 .mark { background: var(--color-mark); border-bottom: 2px solid var(--color-sage); padding: 0 .1em; }
 .skeleton { background: linear-gradient(90deg, var(--color-paper-2), #ebe9e0, var(--color-paper-2)); background-size: 200% 100%; animation: sk 1.4s linear infinite; border-radius: var(--radius-panel); }
