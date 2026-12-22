@@ -1,5 +1,6 @@
 import { Logo } from "@/components/logo";
 import Link from "next/link";
+import { getOptionalUser } from "@/lib/session";
 
 const FAQ: [string, string][] = [
   ["Which languages and levels are supported?", "German at B1, B2, C1 and C2 for now. More languages may follow."],
@@ -17,11 +18,12 @@ const TRUST: [string, string][] = [
   ["Cancel from Settings", "Pro stays active until the end of the period you paid for."],
 ];
 
-function Cta({ className = "" }: { className?: string }) {
-  return <Link href="/signup" className={`btn btn-lg ${className}`}>Create your first lesson</Link>;
+function Cta({ signedIn, className = "" }: { signedIn: boolean; className?: string }) {
+  return <Link href={signedIn ? "/app/new" : "/signup"} className={`btn btn-lg ${className}`}>{signedIn ? "Create a lesson" : "Create your first lesson"}</Link>;
 }
 
-export default function Landing() {
+export default async function Landing() {
+  const signedIn = !!(await getOptionalUser());
   return (
     <main>
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
@@ -29,7 +31,7 @@ export default function Landing() {
         <nav aria-label="Main" className="flex items-center gap-6 text-sm">
           <a href="#how" className="hidden sm:inline">How it works</a>
           <Link href="/pricing">Pricing</Link>
-          <Link href="/login">Sign in</Link>
+          {signedIn ? <Link href="/app" className="btn">Open app</Link> : <Link href="/login">Sign in</Link>}
         </nav>
       </header>
 
@@ -40,7 +42,7 @@ export default function Landing() {
           <h1 className="mt-4 text-[clamp(2.25rem,5.5vw,3.5rem)] font-semibold leading-[1.06]">Read real German. Keep the words you meet.</h1>
           <p className="mt-6 max-w-lg text-step-1 text-ink-2">Paste any German article. Lingua keeps the original text and builds a lesson around it: questions on what you read, the expressions worth reusing, and exercises that make you use them.</p>
           <div className="mt-9 flex flex-wrap items-center gap-6">
-            <Cta />
+            <Cta signedIn={signedIn} />
             <a href="#how" className="text-sm text-forest underline">See what a lesson contains</a>
           </div>
           <p className="mt-4 text-sm text-ink-2">Free plan: 2 lessons a week. Sign in with an email code, no password.</p>

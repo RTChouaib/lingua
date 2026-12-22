@@ -16,6 +16,11 @@ export async function requireUser() {
   return s.user;
 }
 
+/** Like requireUser, but returns null for visitors who are not signed in. For public pages only. */
+export async function getOptionalUser() {
+  try { const s = await auth.api.getSession({ headers: await headers() }); return s?.user ?? null; } catch { return null; }
+}
+
 export function toResponse(e: unknown): Response {
   if (e instanceof HttpError) return Response.json({ error: e.message }, { status: e.status });
   console.error("unhandled", e instanceof Error ? e.name : "unknown"); // no payloads in logs
