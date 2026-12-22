@@ -3,8 +3,8 @@
 /* Design tokens. Warm near-white paper, ink text, forest-green accent.
    Use local system font stacks so production builds never depend on Google Fonts. */
 @theme {
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Charter, Georgia, serif;
 
   --color-paper: #fbfaf7;
   --color-paper-2: #f3f1ea;
@@ -14,6 +14,8 @@
   --color-forest: #1f4d3a;
   --color-forest-ink: #ffffff;
   --color-forest-soft: #e4eee8;
+  --color-sage: #8fa99a;
+  --color-mark: #e9efd9;
   --color-ok: #2d6a3e;
   --color-warn: #8a5a00;
   --color-bad: #a3302b;
@@ -43,6 +45,18 @@ body { line-height: 1.55; }
 .btn-quiet { background: transparent; color: var(--color-forest); }
 .field { width: 100%; padding: .6rem .7rem; border: 1px solid var(--color-rule); border-radius: var(--radius-control);
   background: #fff; font: inherit; }
+
+h1, h2 { font-family: var(--font-serif); letter-spacing: -0.01em; }
+:focus-visible { outline: 2px solid var(--color-forest); outline-offset: 2px; }
+a { text-underline-offset: 3px; }
+.btn { transition: background-color .15s; }
+.btn:not(.btn-quiet):hover { background: #173a2b; }
+.btn-quiet:hover { background: var(--color-forest-soft); }
+.btn-lg { padding: .8rem 1.4rem; font-size: 1.0625rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-ink-2); font-weight: 500; }
+.panel { background: #fff; border: 1px solid var(--color-rule); border-radius: var(--radius-panel); }
+.mark { background: var(--color-mark); border-bottom: 2px solid var(--color-sage); padding: 0 .1em; }
+.pill { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border: 1px solid var(--color-rule); border-radius: 999px; color: var(--color-ink-2); background: var(--color-paper); font-family: var(--font-sans); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
