@@ -56,11 +56,11 @@ export default async function Home() {
         )}
       </section>
 
-      <section className="grid gap-6 border-t border-rule pt-6 text-sm sm:grid-cols-3">
-        <div><p className="text-ink-2">Due for review</p>
+      <section className="grid gap-4 text-sm sm:grid-cols-3">
+        <div className="panel p-4"><p className="eyebrow">Due for review</p>
           <p className="text-step-1">{due[0]?.n ?? 0}{(due[0]?.n ?? 0) > 0 && <> · <Link href="/app/vocabulary?review=1" className="text-forest underline">Review now</Link></>}</p></div>
-        <div><p className="text-ink-2">Saved expressions</p><p className="text-step-1">{saved[0]?.n ?? 0}</p></div>
-        <div><p className="text-ink-2">Plan</p>
+        <div className="panel p-4"><p className="eyebrow">Saved expressions</p><p className="text-step-1">{saved[0]?.n ?? 0}</p></div>
+        <div className="panel p-4"><p className="eyebrow">Plan</p>
           <p className="text-step-1">{ent.plan === "pro" ? "Pro" : "Free"} · {ent.lessonsRemaining} of {ent.lessonsLimit} lessons left {ent.plan === "pro" ? "this month" : "this week"}</p></div>
       </section>
     </div>

@@ -43,7 +43,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
   async function retry() { await fetch(`/api/lessons/${id}`, { method: "POST" }); setData(null); location.reload(); }
 
   if (error) return <p role="alert" className="text-bad">{error} <Link href="/app" className="underline">Back home</Link></p>;
-  if (!data) return <p className="text-ink-2" aria-live="polite">Loading…</p>;
+  if (!data) return <div aria-busy="true" aria-label="Loading lesson" className="max-w-xl space-y-4"><div className="skeleton h-9" /><div className="skeleton h-40" /></div>;
 
   const { lesson, article } = data;
   if (lesson.status === "queued" || lesson.status === "generating") {
@@ -53,7 +53,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
         <h1 className="font-serif text-step-2">{article.title}</h1>
         <ol className="mt-6 space-y-2 text-sm">
           {["Reading the article", "Finding expressions", "Writing comprehension questions", "Building vocabulary exercises", "Preparing writing tasks"].map((t, k) => (
-            <li key={t} className={k < done ? "text-ink-2" : k === done ? "font-medium" : "text-ink-2/60"}>
+            <li key={t} className={k < done ? "text-ink-2" : k === done ? "font-medium" : "text-ink-2"}>
               <span aria-hidden className="mr-2 inline-block w-4">{k < done ? "✓" : k === done ? "›" : "·"}</span>{t}{k === done && "…"}
             </li>
           ))}
@@ -81,7 +81,7 @@ export default function LessonPage({ params }: { params: Promise<{ id: string }>
             const cur = STEPS.indexOf(step);
             return (
               <li key={s} aria-current={s === step ? "step" : undefined}
-                className={s === step ? "font-medium text-forest" : k < cur ? "text-ink-2" : "text-ink-2/60"}>
+                className={s === step ? "font-medium text-forest" : k < cur ? "text-ink-2" : "text-ink-2"}>
                 <span aria-hidden className="mr-1.5 inline-block w-3 text-center">{k < cur ? "✓" : k + 1}</span>{LABEL[s]}
               </li>
             );

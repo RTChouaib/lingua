@@ -17,7 +17,7 @@ export default async function History() {
   return (
     <div>
       <h1 className="mb-6 text-step-2 font-semibold">History</h1>
-      {rows.length === 0 ? <p className="text-ink-2">Your finished lessons will appear here.</p> : (
+      {rows.length === 0 ? <p className="text-ink-2">Your lessons will appear here once you create one. <Link href="/app/new" className="text-forest underline">Create a lesson</Link></p> : (
         <ul className="divide-y divide-rule border-y border-rule">
           {rows.map((l) => (
             <li key={l.id}><Link href={`/app/lesson/${l.id}`} className="flex justify-between gap-4 py-3 hover:text-forest">

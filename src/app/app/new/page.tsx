@@ -40,7 +40,8 @@ export default function NewLesson() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="mb-6 text-step-2 font-semibold">New lesson</h1>
+      <h1 className="text-step-2 font-semibold">New lesson</h1>
+      <p className="mb-6 mt-1 text-ink-2">Paste a link or the text of a German article. You'll check it before anything is created or counted.</p>
       <div role="tablist" aria-label="Article source" className="mb-4 flex gap-5 border-b border-rule text-sm">
         {(["url", "text"] as const).map((m) => (
           <button key={m} role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
@@ -61,10 +62,8 @@ export default function NewLesson() {
           </label>
         )}
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block text-sm">Language
-            <select className="field mt-1" disabled><option>German</option></select>
-          </label>
-          <label className="block text-sm">Your level
+          <p className="text-sm"><span className="block text-ink-2">Language</span><span className="mt-1 block py-2.5">German</span></p>
+          <label className="block text-sm">Your level <span className="text-ink-2">(sets how demanding the exercises are)</span>
             <select className="field mt-1" value={level} onChange={(e) => setLevel(e.target.value)}>
               {["B1", "B2", "C1", "C2"].map((l) => <option key={l}>{l}</option>)}
             </select>
