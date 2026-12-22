@@ -20,7 +20,8 @@ function Vocabulary() {
   useEffect(() => { const t = setTimeout(load, 200); return () => clearTimeout(t); }, [load]);
 
   async function patch(id: string, body: object) { await fetch(`/api/vocab/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); load(); }
-  async function remove(id: string) { if (confirm("Remove this expression?")) { await fetch(`/api/vocab/${id}`, { method: "DELETE" }); load(); } }
+  const [confirmId, setConfirmId] = useState<string | null>(null);
+  async function remove(id: string) { await fetch(`/api/vocab/${id}`, { method: "DELETE" }); setConfirmId(null); load(); }
 
   if (review) return <Review onExit={() => { setReview(false); load(); }} />;
   return (
@@ -34,8 +35,8 @@ function Vocabulary() {
         <select className="field max-w-[8rem]" aria-label="Filter by level" value={level} onChange={(e) => setLevel(e.target.value)}>
           <option value="">All levels</option>{["B1", "B2", "C1", "C2"].map((l) => <option key={l}>{l}</option>)}</select>
       </div>
-      {items === null ? <p className="text-ink-2">Loading…</p> : items.length === 0 ? (
-        <p className="text-ink-2">{q || level ? "No expressions match." : "Nothing saved yet. Finish a lesson and save the expressions you want to keep."}</p>
+      {items === null ? <div aria-busy="true" aria-label="Loading vocabulary" className="space-y-4">{[0,1,2].map((k) => <div key={k} className="skeleton h-16" />)}</div> : items.length === 0 ? (
+        <p className="text-ink-2">{q || level ? "No expressions match." : "Nothing saved yet. Open a lesson, reach the Expressions step and save the ones you want to keep."}</p>
       ) : (
         <ul className="divide-y divide-rule border-y border-rule">
           {items.map((v) => (
@@ -44,7 +45,7 @@ function Vocabulary() {
                 <h2 className="font-serif text-step-1">{v.expression} <span className="font-sans text-sm text-ink-2">{v.level}</span></h2>
                 <span className="space-x-3 text-sm">
                   <button className="text-forest underline" onClick={() => patch(v.id, { mastered: !v.mastered })}>{v.mastered ? "Unmark mastered" : "Mark mastered"}</button>
-                  <button className="text-bad underline" onClick={() => remove(v.id)}>Remove</button>
+                  {confirmId === v.id ? (<><span className="text-ink-2">Remove?</span> <button className="text-bad underline" onClick={() => remove(v.id)}>Yes, remove</button> <button className="underline" onClick={() => setConfirmId(null)}>Cancel</button></>) : <button className="text-bad underline" onClick={() => setConfirmId(v.id)}>Remove</button>}
                 </span>
               </div>
               <p>{v.meaning}</p>
@@ -65,7 +66,7 @@ function Review({ onExit }: { onExit: () => void }) {
   const [queue, setQueue] = useState<Item[] | null>(null); const [limited, setLimited] = useState(false);
   const [shown, setShown] = useState(false); const [guess, setGuess] = useState("");
   useEffect(() => { fetch("/api/review").then((r) => r.json()).then((d) => { setQueue(d.items); setLimited(d.limited); }); }, []);
-  if (!queue) return <p className="text-ink-2">Loading…</p>;
+  if (!queue) return <div aria-busy="true" aria-label="Loading review" className="skeleton h-40 max-w-xl" />;
   const card = queue[0];
   if (!card) return <div><p>Nothing is due right now.{limited && " The free plan reviews up to 5 expressions at a time."}</p><button className="btn mt-4" onClick={onExit}>Back to library</button></div>;
 
@@ -75,7 +76,7 @@ function Review({ onExit }: { onExit: () => void }) {
   }
   return (
     <div className="max-w-xl">
-      <p className="text-sm text-ink-2">{queue.length} left</p>
+      <p className="text-sm text-ink-2" aria-live="polite">{queue.length} {queue.length === 1 ? "expression" : "expressions"} left in this session</p>
       <h1 className="mt-2 font-serif text-step-2">{card.expression}</h1>
       {card.context && <p className="mt-1 font-serif text-ink-2">„{card.context.replace(card.expression, "___")}“</p>}
       {!shown ? (
@@ -87,10 +88,11 @@ function Review({ onExit }: { onExit: () => void }) {
         </div>
       ) : (
         <div className="mt-6" aria-live="polite">
-          <p>{card.meaning}</p>{card.example && <p className="mt-1 font-serif text-ink-2">{card.example}</p>}
+          {guess.trim() && <p className="text-sm text-ink-2">You wrote: “{guess}”</p>}
+          <p className="mt-1 text-step-1">{card.meaning}</p>{card.example && <p className="mt-1 font-serif text-ink-2">{card.example}</p>}
           <p className="mt-5 text-sm text-ink-2">How well did you know it?</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {(["again", "hard", "good", "easy"] as const).map((g) => <button key={g} className="btn btn-quiet capitalize" onClick={() => grade(g)}>{g}</button>)}
+          <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {([["again", "Didn’t know"], ["hard", "Hard"], ["good", "Knew it"], ["easy", "Too easy"]] as const).map(([g, l]) => <button key={g} className={`btn ${g === "good" ? "" : "btn-quiet"}`} onClick={() => grade(g)}>{l}</button>)}
           </div>
         </div>
       )}

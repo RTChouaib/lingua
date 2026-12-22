@@ -38,15 +38,18 @@ export default async function Settings({ searchParams }: { searchParams: Promise
       {checkout === "success" && ent.plan !== "pro" && (
         <p aria-live="polite" className="text-sm text-ink-2">Thanks. We're confirming your payment; Pro unlocks as soon as it's verified (usually seconds). Refresh in a moment.</p>
       )}
-      <section>
-        <h2 className="font-semibold">Account</h2>
-        <p className="text-sm text-ink-2">{user.email}</p>
+      <section className="panel p-5">
+        <h2 className="eyebrow">Account</h2>
+        <p className="mt-2">{user.email}</p>
       </section>
-      <section>
-        <h2 className="font-semibold">Plan</h2>
-        <p className="text-sm">{ent.plan === "pro" ? "Pro" : "Free"} · {ent.lessonsRemaining} of {ent.lessonsLimit} lessons left {ent.plan === "pro" ? "this month" : "this week"}</p>
-        {subStatus && <p className="text-sm text-ink-2 mt-1" data-testid="subscription-status">{subStatus}</p>}
-        <SettingsActions pro={ent.plan === "pro"} />
+      <section className="panel p-5">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="eyebrow">Plan</h2>
+          <span className={`pill ${ent.plan === "pro" ? "!border-forest !text-forest" : ""}`}>{ent.plan === "pro" ? "Pro" : "Free"}</span>
+        </div>
+        <p className="mt-2 text-step-1">{ent.lessonsRemaining} of {ent.lessonsLimit} lessons left {ent.plan === "pro" ? "this month" : "this week"}</p>
+        {subStatus && <p className="mt-2 text-sm text-ink-2" data-testid="subscription-status">{subStatus}</p>}
+        <div className="mt-4"><SettingsActions pro={ent.plan === "pro"} /></div>
       </section>
     </div>
   );
