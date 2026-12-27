@@ -1,9 +1,14 @@
 import { Logo } from "@/components/logo";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { getOptionalUser } from "@/lib/session";
 import { Checkout } from "./checkout";
 
-export const metadata = { title: "Pricing" };
+export const metadata = pageMetadata({
+  title: "Pricing",
+  description: "Start free with 2 German lessons a week. Pro gives 50 lessons a month and full spaced-repetition review for €5.99 a month or €49 a year.",
+  path: "/pricing",
+});
 
 export default async function Pricing() {
   const signedIn = !!(await getOptionalUser());

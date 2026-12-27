@@ -1,6 +1,29 @@
 import { Logo } from "@/components/logo";
 import Link from "next/link";
 import { getOptionalUser } from "@/lib/session";
+import { pageMetadata, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
+
+export const metadata = {
+  ...pageMetadata({ title: "Lingua: German Reading Practice with Real Articles", description: SITE_DESCRIPTION, path: "/" }),
+  title: { absolute: "Lingua: German Reading Practice with Real Articles" },
+};
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/logo-mark.svg`, email: "chouaib@by-rtc.com" },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: "en", publisher: { "@id": `${SITE_URL}/#org` } },
+    {
+      "@type": "WebApplication", name: SITE_NAME, url: SITE_URL, description: SITE_DESCRIPTION,
+      applicationCategory: "EducationalApplication", operatingSystem: "Web", publisher: { "@id": `${SITE_URL}/#org` },
+      offers: [
+        { "@type": "Offer", name: "Free", price: "0", priceCurrency: "EUR" },
+        { "@type": "Offer", name: "Pro monthly", price: "5.99", priceCurrency: "EUR" },
+        { "@type": "Offer", name: "Pro yearly", price: "49", priceCurrency: "EUR" },
+      ],
+    },
+  ],
+};
 
 const FAQ: [string, string][] = [
   ["Which languages and levels are supported?", "German at B1, B2, C1 and C2 for now. More languages may follow."],
@@ -26,6 +49,7 @@ export default async function Landing() {
   const signedIn = !!(await getOptionalUser());
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
       <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
         <Logo />
         <nav aria-label="Main" className="flex items-center gap-6 text-sm">
@@ -38,7 +62,7 @@ export default async function Landing() {
       {/* Hero: what it is, who it is for, and the real shape of the product. */}
       <section className="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-12 lg:grid-cols-[1.05fr_1fr] lg:items-center">
         <div>
-          <p className="eyebrow">German · B1 to C2</p>
+          <p className="eyebrow">German reading practice · B1 to C2</p>
           <h1 className="mt-4 text-[clamp(2.25rem,5.5vw,3.5rem)] font-semibold leading-[1.06]">Read real German. Keep the words you meet.</h1>
           <p className="mt-6 max-w-lg text-step-1 text-ink-2">Paste any German article. Lingua keeps the original text and builds a lesson around it: questions on what you read, the expressions worth reusing, and exercises that make you use them.</p>
           <div className="mt-9 flex flex-wrap items-center gap-6">

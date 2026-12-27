@@ -1,5 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "../legal-page";
-export const metadata = { title: "Impressum" };
+export const metadata = pageMetadata({
+  title: "Impressum",
+  description: "Anbieterangaben und Kontakt für Lingua, das digitale Lernangebot für Deutschlernende.",
+  path: "/legal/impressum",
+  locale: "de_DE",
+});
 export default function Page() {
   return (
     <LegalPage title="Impressum" updated="19. Dezember 2026">

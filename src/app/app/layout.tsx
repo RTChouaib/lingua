@@ -5,6 +5,8 @@ import { HttpError, requireUser } from "@/lib/session";
 import { isAdminEmail } from "@/lib/admin";
 import { SignOut } from "./sign-out";
 
+export const metadata = { robots: { index: false, follow: false } };
+
 const NAV = [
   ["/app", "Home"], ["/app/new", "New lesson"], ["/app/vocabulary", "My vocabulary"],
   ["/app/history", "History"], ["/app/settings", "Settings"],
