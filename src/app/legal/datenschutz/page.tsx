@@ -1,5 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "../legal-page";
-export const metadata = { title: "Datenschutzerklärung" };
+export const metadata = pageMetadata({
+  title: "Datenschutzerklärung",
+  description: "Welche Daten Lingua verarbeitet, zu welchem Zweck, wie lange sie gespeichert werden und welche Rechte Sie haben.",
+  path: "/legal/datenschutz",
+  locale: "de_DE",
+});
 export default function Page() {
   return (
     <LegalPage title="Datenschutzerklärung" updated="19. Dezember 2026">

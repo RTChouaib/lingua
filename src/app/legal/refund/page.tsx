@@ -1,5 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "../legal-page";
-export const metadata = { title: "Rückerstattungsrichtlinie" };
+export const metadata = pageMetadata({
+  title: "Rückerstattungsrichtlinie",
+  description: "Wann Lingua Zahlungen erstattet, wie Sie ein Problem melden und wie die Kündigung funktioniert.",
+  path: "/legal/refund",
+  locale: "de_DE",
+});
 export default function Page() {
   return (
     <LegalPage title="Rückerstattungsrichtlinie" updated="19. Dezember 2026">

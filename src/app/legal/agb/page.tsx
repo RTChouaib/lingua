@@ -1,5 +1,11 @@
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage } from "../legal-page";
-export const metadata = { title: "AGB" };
+export const metadata = pageMetadata({
+  title: "AGB",
+  description: "Allgemeine Geschäftsbedingungen von Lingua: Leistungen, Tarife, Zahlung, Kündigung und Haftung.",
+  path: "/legal/agb",
+  locale: "de_DE",
+});
 export default function Page() {
   return (
     <LegalPage title="Allgemeine Geschäftsbedingungen" updated="19. Dezember 2026">

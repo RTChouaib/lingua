@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
   return (
-    <main className="mx-auto max-w-2xl px-5 py-12">
+    <main lang="de" className="mx-auto max-w-2xl px-5 py-12">
       <Logo />
       <h1 className="mt-10 text-step-3 font-semibold">{title}</h1>
       <p className="mt-1 text-sm text-ink-2">Stand: {updated}</p>
